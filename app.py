@@ -784,18 +784,35 @@ if G is None:
 # =============================================================================
 # SIDEBAR: CONFIGURACIÓN Y PARÁMETROS
 # =============================================================================
-st.sidebar.markdown("### CryptoOptimizer")
-st.sidebar.caption("Enrutamiento Multiexchange")
-
-st.sidebar.markdown("**MODO DE VISTA**")
-modo_ui = st.sidebar.radio(
-    "Selecciona vista:",
-    ["Lite", "Pro"],
-    index=0,
-    label_visibility="collapsed",
-    help="El modo Lite muestra únicamente la ruta de transferencia sin detalles técnicos de grafos."
+st.sidebar.markdown(
+    """
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+        <div style="background: #F59E0B; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+            ⚡
+        </div>
+        <div>
+            <div style="font-weight: 800; font-size: 1.15rem; line-height: 1.1;">CryptoOptimizer</div>
+            <div style="font-size: 0.75rem; color: #94A3B8;">Enrutamiento Multiexchange</div>
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True,
 )
-es_pro = (modo_ui == "Pro")
+
+st.sidebar.markdown(
+    "<div style='font-size: 0.75rem; font-weight: 800; color: #94A3B8;"
+    " letter-spacing: 0.05em; text-transform: uppercase; margin-top: 1.2rem;"
+    " margin-bottom: 0.4rem;'>MODO DE VISTA</div>",
+    unsafe_allow_html=True,
+)
+
+modo_ui = st.sidebar.segmented_control(
+    "MODO DE VISTA",
+    options=["Lite", "Pro"],
+    default="Lite",
+    label_visibility="collapsed",
+)
+es_pro = modo_ui == "Pro"
 
 st.sidebar.markdown("---")
 st.sidebar.markdown("**PARÁMETROS DE ENTRADA**")
