@@ -952,7 +952,7 @@ if ejecutar or "ultima_evaluacion" in st.session_state:
                     pct = (ahorro / res_d["total"]) * 100
                     st.markdown(f"""
                     <div class="alert-ahorro">
-                        💡 <b>Ruta recomendada:</b> ahorras <b>{_usd(ahorro)}</b> ({pct:.1f}% menos en comisiones que la transferencia directa).
+                        <b>Ruta recomendada:</b> ahorras <b>{_usd(ahorro)}</b> ({pct:.1f}% menos en comisiones que la transferencia directa).
                     </div>
                     """, unsafe_allow_html=True)
 
@@ -1088,6 +1088,16 @@ if ejecutar or "ultima_evaluacion" in st.session_state:
                         <div class="route-card">
                             <div style="font-weight: 700; font-size: 1.05rem; color: #94A3B8;">Ruta alternativa</div>
                             <div style="font-size: 0.8rem; color: #64748B; margin-top: 10px;">No existe una ruta disjunta secundaria independiente.</div>
+                        </div>
+                        """, unsafe_allow_html=True)
+
+                if res_d and res_o:
+                    ahorro = res_d["total"] - res_o["total"]
+                    if ahorro > 1e-9 and res_d["total"] > 0:
+                        pct = (ahorro / res_d["total"]) * 100
+                        st.markdown(f"""
+                        <div class="alert-ahorro">
+                            <b>Ruta recomendada:</b> ahorras <b>{_usd(ahorro)}</b> ({pct:.1f}% menos en comisiones que la transferencia directa).
                         </div>
                         """, unsafe_allow_html=True)
 
